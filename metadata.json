@@ -1,0 +1,8 @@
+{
+  "name": "Remix Shree Homeo Care — Classical Homeopathy \u0026 Wellness Clinic",
+  "description": "Personalized classical homeopathic consultation, emotional counselling, online appointment scheduling, and patient case history intake by Dr. Rani Chaudhary in Amravati, Maharashtra.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
