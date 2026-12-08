@@ -191,157 +191,196 @@ export default function AppointmentPage({ selectedServiceTitle }: AppointmentPag
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-7 lg:gap-8 items-stretch">
             {/* OPTION 1: DIRECT CLINIC CALL + HOW TO CALL STEPS */}
-            <article className="rounded-[28px] bg-[#FAFDFE] border border-[#1587A8]/20 p-6 sm:p-8 lg:p-9 shadow-[0_12px_34px_rgba(11,63,82,0.06)] flex flex-col justify-between gap-7">
-              <div>
-                <div className="flex items-center justify-between gap-4 mb-5">
-                  <div className="w-12 h-12 rounded-2xl bg-[#FDF2F1] text-[#D4261C] flex items-center justify-center shrink-0">
-                    <PhoneCall className="w-5 h-5" />
+            <article className="group rounded-[28px] overflow-hidden bg-white border border-slate-200/85 shadow-[0_14px_38px_rgba(11,63,82,0.06)] hover:shadow-[0_18px_46px_rgba(11,63,82,0.10)] transition-shadow duration-300 flex flex-col">
+              <div
+                className="h-1.5 w-full bg-gradient-to-r from-[#D4261C] via-[#E43D33] to-[#1587A8]"
+                aria-hidden="true"
+              />
+              <div className="p-6 sm:p-8 flex-1 flex flex-col justify-between gap-7">
+                <div>
+                  <div className="flex items-center gap-3.5 mb-5">
+                    <div className="w-11 h-11 rounded-2xl bg-[#FDF2F1] text-[#D4261C] border border-[#D4261C]/15 flex items-center justify-center shrink-0">
+                      <PhoneCall className="w-5 h-5" />
+                    </div>
+                    <div className="min-w-0">
+                      <p className="text-[11px] font-semibold uppercase tracking-wider text-[#D4261C]">
+                        Option 01 · Direct Call
+                      </p>
+                      <h3 className="font-display text-2xl text-[#0B3F52] leading-tight mt-0.5">
+                        Book by Direct Phone Call
+                      </h3>
+                    </div>
                   </div>
-                  <span className="text-xs font-semibold text-[#D4261C]">Option 01 · Direct Call</span>
-                </div>
 
-                <h3 className="font-display text-2xl sm:text-[26px] text-[#0B3F52] leading-snug">
-                  Book by Direct Phone Call
-                </h3>
-                <p className="text-sm text-slate-600 mt-2 leading-relaxed">
-                  Speak directly with our clinic desk for immediate appointment timing and answers
-                  to urgent scheduling questions.
-                </p>
+                  <p className="text-sm text-slate-600 leading-relaxed lg:min-h-[44px]">
+                    Speak directly with our clinic desk for immediate appointment timing and answers
+                    to urgent scheduling questions.
+                  </p>
 
-                {/* Highlighted Click-to-Call Box */}
-                <div className="mt-6 rounded-2xl bg-white border border-slate-200/90 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                  <div>
-                    <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-                      Clinic Phone Number
-                    </p>
+                  {/* Highlighted Click-to-Call Box */}
+                  <div className="mt-6 rounded-2xl bg-[#F7FBFD] border border-[#1587A8]/18 p-4 sm:p-5 flex flex-wrap sm:flex-nowrap items-center justify-between gap-3.5">
+                    <div className="min-w-0">
+                      <p className="text-[10.5px] font-semibold uppercase tracking-wider text-slate-500">
+                        Clinic Phone Number
+                      </p>
+                      <a
+                        href={telDirectHref}
+                        className="font-mono text-[19px] xl:text-[21px] font-bold text-[#0B3F52] hover:text-[#D4261C] transition-colors tabular-nums whitespace-nowrap block mt-0.5"
+                      >
+                        {CLINIC_INFO.phoneDisplay}
+                      </a>
+                    </div>
                     <a
                       href={telDirectHref}
-                      className="font-mono text-xl sm:text-2xl font-bold text-[#0B3F52] hover:text-[#D4261C] transition-colors tabular-nums block mt-0.5"
+                      className="inline-flex items-center justify-center gap-1.5 px-4 sm:px-5 py-2.5 min-h-[42px] text-[13px] font-semibold text-white bg-[#D4261C] hover:bg-[#B01D15] hover:-translate-y-0.5 active:scale-[0.98] rounded-full transition-all duration-200 whitespace-nowrap shrink-0 shadow-xs"
                     >
-                      {CLINIC_INFO.phoneDisplay}
+                      <PhoneCall className="w-3.5 h-3.5 shrink-0" />
+                      Call Clinic Now
                     </a>
                   </div>
-                  <a
-                    href={telDirectHref}
-                    className="inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] text-sm font-semibold text-white bg-[#D4261C] hover:bg-[#B01D15] hover:-translate-y-0.5 active:scale-[0.98] rounded-full transition-all duration-200 whitespace-nowrap shadow-xs"
-                  >
-                    <PhoneCall className="w-4 h-4 shrink-0" />
-                    Call Clinic Now
-                  </a>
+
+                  {/* Step-by-Step Guide: How to Make a Call */}
+                  <div className="mt-7">
+                    <p className="text-[11px] font-semibold uppercase tracking-wider text-[#1587A8] mb-4">
+                      Steps to Book via Call
+                    </p>
+                    <ol className="relative space-y-4 before:content-[''] before:absolute before:left-[13px] before:top-3 before:bottom-3 before:w-[1.5px] before:bg-[#D8EEF5]">
+                      {CALL_STEPS.map((item) => (
+                        <li key={item.step} className="relative flex items-start gap-3.5">
+                          <span className="relative z-10 w-7 h-7 rounded-full bg-[#EDF7FA] border border-[#1587A8]/25 text-[#0B3F52] font-mono text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">
+                            {item.step}
+                          </span>
+                          <div className="min-w-0 pt-0.5">
+                            <p className="text-sm font-semibold text-[#0B3F52] leading-snug">
+                              {item.title}
+                            </p>
+                            <p className="text-xs sm:text-[13.5px] text-slate-600 mt-0.5 leading-relaxed">
+                              {item.detail}
+                            </p>
+                          </div>
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
+
+                  {/* Balanced Quick Call Checklist Box */}
+                  <div className="mt-6 rounded-2xl bg-[#F8FBFD] border border-slate-200/80 p-4">
+                    <p className="text-[11px] font-semibold text-[#1587A8] mb-1">
+                      Keep Ready Before Calling:
+                    </p>
+                    <p className="text-xs text-slate-600 leading-relaxed">
+                      Patient Name · Age · Preferred Day &amp; Morning (10:00 AM–1:30 PM) or Evening
+                      (5:00 PM–8:30 PM) Slot · In-Clinic or Phone Call Mode
+                    </p>
+                  </div>
                 </div>
 
-                {/* Step-by-Step Guide: How to Make a Call */}
-                <div className="mt-7">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-[#1587A8] mb-4">
-                    Steps to Book via Call
-                  </p>
-                  <ol className="space-y-4">
-                    {CALL_STEPS.map((item) => (
-                      <li key={item.step} className="flex items-start gap-3.5">
-                        <span className="w-7 h-7 rounded-full bg-[#EDF7FA] text-[#0B3F52] font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
-                          {item.step}
-                        </span>
-                        <div className="min-w-0">
-                          <p className="text-sm font-semibold text-[#0B3F52] leading-snug">
-                            {item.title}
-                          </p>
-                          <p className="text-xs sm:text-[13.5px] text-slate-600 mt-0.5 leading-relaxed">
-                            {item.detail}
-                          </p>
-                        </div>
-                      </li>
-                    ))}
-                  </ol>
+                <div className="pt-4 border-t border-slate-100 flex items-center gap-2 text-xs text-slate-600">
+                  <CheckCircle2 className="w-4 h-4 text-[#1587A8] shrink-0" />
+                  <span>
+                    Best for instant same-day slots &amp; direct conversation with our clinic desk.
+                  </span>
                 </div>
-              </div>
-
-              <div className="pt-4 border-t border-slate-200/80 flex items-center gap-2 text-xs text-slate-600">
-                <CheckCircle2 className="w-4 h-4 text-[#1587A8] shrink-0" />
-                <span>Best for instant same-day slots &amp; direct conversation with clinic desk.</span>
               </div>
             </article>
 
             {/* OPTION 2: DIRECT WHATSAPP REDIRECT + WHATSAPP MESSAGE PROCESS */}
-            <article className="rounded-[28px] bg-[#F5FBF7] border border-emerald-200/80 p-6 sm:p-8 lg:p-9 shadow-[0_12px_34px_rgba(11,63,82,0.06)] flex flex-col justify-between gap-7">
-              <div>
-                <div className="flex items-center justify-between gap-4 mb-5">
-                  <div className="w-12 h-12 rounded-2xl bg-[#E4F7EB] text-[#178F47] flex items-center justify-center shrink-0">
-                    <MessageCircle className="w-5 h-5" />
+            <article className="group rounded-[28px] overflow-hidden bg-white border border-emerald-200/85 shadow-[0_14px_38px_rgba(11,63,82,0.06)] hover:shadow-[0_18px_46px_rgba(23,143,71,0.10)] transition-shadow duration-300 flex flex-col">
+              <div
+                className="h-1.5 w-full bg-gradient-to-r from-[#1FA855] via-[#25C163] to-[#1587A8]"
+                aria-hidden="true"
+              />
+              <div className="p-6 sm:p-8 flex-1 flex flex-col justify-between gap-7">
+                <div>
+                  <div className="flex items-center gap-3.5 mb-5">
+                    <div className="w-11 h-11 rounded-2xl bg-[#E8F8EE] text-[#178F47] border border-emerald-200 flex items-center justify-center shrink-0">
+                      <MessageCircle className="w-5 h-5" />
+                    </div>
+                    <div className="min-w-0">
+                      <p className="text-[11px] font-semibold uppercase tracking-wider text-[#178F47]">
+                        Option 02 · WhatsApp Redirect
+                      </p>
+                      <h3 className="font-display text-2xl text-[#0B3F52] leading-tight mt-0.5">
+                        Book via WhatsApp Message
+                      </h3>
+                    </div>
                   </div>
-                  <span className="text-xs font-semibold text-[#178F47]">
-                    Option 02 · WhatsApp Redirect
+
+                  <p className="text-sm text-slate-600 leading-relaxed lg:min-h-[44px]">
+                    Redirect straight to WhatsApp with a pre-typed appointment message—ideal anytime
+                    of day, including outside clinic call hours.
+                  </p>
+
+                  {/* Highlighted Direct WhatsApp Redirect Box */}
+                  <div className="mt-6 rounded-2xl bg-[#F4FBF6] border border-emerald-200/80 p-4 sm:p-5 flex flex-wrap sm:flex-nowrap items-center justify-between gap-3.5">
+                    <div className="min-w-0">
+                      <p className="text-[10.5px] font-semibold uppercase tracking-wider text-slate-500">
+                        Official WhatsApp Desk
+                      </p>
+                      <a
+                        href={whatsappDirectHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-mono text-[19px] xl:text-[21px] font-bold text-[#0B3F52] hover:text-[#178F47] transition-colors tabular-nums whitespace-nowrap block mt-0.5"
+                      >
+                        {CLINIC_INFO.phoneDisplay}
+                      </a>
+                    </div>
+                    <a
+                      href={whatsappDirectHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-1.5 px-4 sm:px-5 py-2.5 min-h-[42px] text-[13px] font-semibold text-white bg-[#1FA855] hover:bg-[#178F47] hover:-translate-y-0.5 active:scale-[0.98] rounded-full transition-all duration-200 whitespace-nowrap shrink-0 shadow-xs"
+                    >
+                      <MessageCircle className="w-3.5 h-3.5 shrink-0" />
+                      Open WhatsApp
+                      <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
+                    </a>
+                  </div>
+
+                  {/* Step-by-Step Guide: WhatsApp Message Process */}
+                  <div className="mt-7">
+                    <p className="text-[11px] font-semibold uppercase tracking-wider text-[#178F47] mb-4">
+                      Process of WhatsApp Booking
+                    </p>
+                    <ol className="relative space-y-4 before:content-[''] before:absolute before:left-[13px] before:top-3 before:bottom-3 before:w-[1.5px] before:bg-emerald-200/80">
+                      {WHATSAPP_STEPS.map((item) => (
+                        <li key={item.step} className="relative flex items-start gap-3.5">
+                          <span className="relative z-10 w-7 h-7 rounded-full bg-[#E8F8EE] border border-emerald-300/70 text-[#116A34] font-mono text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">
+                            {item.step}
+                          </span>
+                          <div className="min-w-0 pt-0.5">
+                            <p className="text-sm font-semibold text-[#0B3F52] leading-snug">
+                              {item.title}
+                            </p>
+                            <p className="text-xs sm:text-[13.5px] text-slate-600 mt-0.5 leading-relaxed">
+                              {item.detail}
+                            </p>
+                          </div>
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
+
+                  {/* Compact Pre-Filled Message Preview */}
+                  <div className="mt-6 rounded-2xl bg-[#F4FBF6] border border-emerald-200/70 p-4">
+                    <p className="text-[11px] font-semibold text-[#178F47] mb-1">
+                      What to Include in Your WhatsApp Message:
+                    </p>
+                    <p className="text-xs text-slate-600 leading-relaxed">
+                      Patient Name · Age · Service ({serviceLine}) · Preferred Day &amp; Morning /
+                      Evening Slot · In-Clinic / Phone Call / WhatsApp Mode
+                    </p>
+                  </div>
+                </div>
+
+                <div className="pt-4 border-t border-emerald-100 flex items-center gap-2 text-xs text-slate-600">
+                  <CheckCircle2 className="w-4 h-4 text-[#178F47] shrink-0" />
+                  <span>
+                    Opens WhatsApp directly with our ready message template—just add details &amp;
+                    send.
                   </span>
                 </div>
-
-                <h3 className="font-display text-2xl sm:text-[26px] text-[#0B3F52] leading-snug">
-                  Book via WhatsApp Message
-                </h3>
-                <p className="text-sm text-slate-600 mt-2 leading-relaxed">
-                  Redirect straight to WhatsApp with a pre-typed appointment message—ideal anytime
-                  of day, including outside clinic call hours.
-                </p>
-
-                {/* Highlighted Direct WhatsApp Redirect Box */}
-                <div className="mt-6 rounded-2xl bg-white border border-emerald-200/80 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                  <div className="min-w-0">
-                    <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-                      Official WhatsApp Desk
-                    </p>
-                    <p className="font-mono text-xl sm:text-2xl font-bold text-[#0B3F52] tabular-nums mt-0.5">
-                      {CLINIC_INFO.phoneDisplay}
-                    </p>
-                  </div>
-                  <a
-                    href={whatsappDirectHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] text-sm font-semibold text-white bg-[#1FA855] hover:bg-[#178F47] hover:-translate-y-0.5 active:scale-[0.98] rounded-full transition-all duration-200 whitespace-nowrap shadow-xs"
-                  >
-                    <MessageCircle className="w-4 h-4 shrink-0" />
-                    Open WhatsApp
-                    <ArrowUpRight className="w-4 h-4 shrink-0" />
-                  </a>
-                </div>
-
-                {/* Step-by-Step Guide: WhatsApp Message Process */}
-                <div className="mt-7">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-[#178F47] mb-4">
-                    Process of WhatsApp Booking
-                  </p>
-                  <ol className="space-y-4">
-                    {WHATSAPP_STEPS.map((item) => (
-                      <li key={item.step} className="flex items-start gap-3.5">
-                        <span className="w-7 h-7 rounded-full bg-[#E4F7EB] text-[#116A34] font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
-                          {item.step}
-                        </span>
-                        <div className="min-w-0">
-                          <p className="text-sm font-semibold text-[#0B3F52] leading-snug">
-                            {item.title}
-                          </p>
-                          <p className="text-xs sm:text-[13.5px] text-slate-600 mt-0.5 leading-relaxed">
-                            {item.detail}
-                          </p>
-                        </div>
-                      </li>
-                    ))}
-                  </ol>
-                </div>
-
-                {/* Compact Pre-Filled Message Preview */}
-                <div className="mt-6 rounded-2xl bg-white/90 border border-emerald-100 p-4">
-                  <p className="text-[11px] font-semibold text-[#178F47] mb-1.5">
-                    What to Include in Your WhatsApp Message:
-                  </p>
-                  <p className="text-xs text-slate-600 leading-relaxed">
-                    Patient Name · Age · Service ({serviceLine}) · Preferred Day &amp; Morning /
-                    Evening Slot · In-Clinic / Phone Call / WhatsApp Mode
-                  </p>
-                </div>
-              </div>
-
-              <div className="pt-4 border-t border-emerald-200/70 flex items-center gap-2 text-xs text-slate-600">
-                <CheckCircle2 className="w-4 h-4 text-[#178F47] shrink-0" />
-                <span>Opens WhatsApp directly with our ready message template—just add your details &amp; send.</span>
               </div>
             </article>
           </div>

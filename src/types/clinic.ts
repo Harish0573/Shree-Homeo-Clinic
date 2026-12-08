@@ -1,3 +1,22 @@
+import shreeLogoCard from '../assets/images/shree_logo_card.jpeg';
+import shreeLogoTransparent from '../assets/images/shree_logo_transparent.png';
+import heroMainCircleImg from '../assets/images/hero_homeo_main_1796378414581.jpg';
+import heroInsetCircleImg from '../assets/images/hero_homeo_inset_1796378415407.jpg';
+import heroBgTextureImg from '../assets/images/hero_bg_clinic_1796378415089.jpg';
+import consultantPortraitImg from '../assets/images/dr_rani_polished.jpg';
+import aboutConsultationImg from '../assets/images/about_clinic_care_1796378417750.jpg';
+import galleryRemedyPrepImg from '../assets/images/gallery_remedy_prep_1796388534597.jpg';
+import galleryCounsellingSpaceImg from '../assets/images/gallery_counselling_space_1796388536130.jpg';
+import galleryBotanicalHerbariumImg from '../assets/images/gallery_botanical_herbarium_1796388535289.jpg';
+import galleryClinicReceptionImg from '../assets/images/gallery_clinic_reception_1796388536879.jpg';
+import clinicPosterMarathiImg from '../assets/images/clinic_poster_marathi.jpeg';
+import problemDigestiveImg from '../assets/images/problem_digestive_care_1796629873920.jpg';
+import problemRespiratoryImg from '../assets/images/problem_respiratory_care_1796629874098.jpg';
+import problemSkinHairImg from '../assets/images/problem_skin_hair_care_1796629874310.jpg';
+import problemWomensHealthImg from '../assets/images/problem_womens_health_1796629876003.jpg';
+import problemPediatricImg from '../assets/images/problem_pediatric_care_1796629876856.jpg';
+import problemBoneJointImg from '../assets/images/problem_bone_joint_care_1796629875930.jpg';
+
 export const CLINIC_INFO = {
   brandName: 'Shree Homeo Care',
   fullBrandTitle: 'Shree Homeo Care & Counselling Centre',
@@ -37,24 +56,24 @@ export const CLINIC_INFO = {
 } as const;
 
 export const CLINIC_ASSETS = {
-  logo: '/assets/aistudio/WhatsApp_Image_2026-12-01_at_11.54.06_8625a8fb.jpeg',
-  logoTransparent: '/assets/aistudio/shree_logo_transparent.png',
-  heroMainCircle: '/src/assets/images/hero_homeo_main_1796378414581.jpg',
-  heroInsetCircle: '/src/assets/images/hero_homeo_inset_1796378415407.jpg',
-  heroBgTexture: '/src/assets/images/hero_bg_clinic_1796378415089.jpg',
-  consultantPortrait: '/assets/aistudio/dr_rani_polished.jpg',
-  aboutConsultation: '/src/assets/images/about_clinic_care_1796378417750.jpg',
-  galleryRemedyPrep: '/src/assets/images/gallery_remedy_prep_1796388534597.jpg',
-  galleryCounsellingSpace: '/src/assets/images/gallery_counselling_space_1796388536130.jpg',
-  galleryBotanicalHerbarium: '/src/assets/images/gallery_botanical_herbarium_1796388535289.jpg',
-  galleryClinicReception: '/src/assets/images/gallery_clinic_reception_1796388536879.jpg',
-  clinicPosterMarathi: '/assets/aistudio/WhatsApp_Image_2026-12-01_at_12.33.16_PM_7356bffc.jpeg',
-  problemDigestive: '/src/assets/images/problem_digestive_care_1796629873920.jpg',
-  problemRespiratory: '/src/assets/images/problem_respiratory_care_1796629874098.jpg',
-  problemSkinHair: '/src/assets/images/problem_skin_hair_care_1796629874310.jpg',
-  problemWomensHealth: '/src/assets/images/problem_womens_health_1796629876003.jpg',
-  problemPediatric: '/src/assets/images/problem_pediatric_care_1796629876856.jpg',
-  problemBoneJoint: '/src/assets/images/problem_bone_joint_care_1796629875930.jpg',
+  logo: shreeLogoCard,
+  logoTransparent: shreeLogoTransparent,
+  heroMainCircle: heroMainCircleImg,
+  heroInsetCircle: heroInsetCircleImg,
+  heroBgTexture: heroBgTextureImg,
+  consultantPortrait: consultantPortraitImg,
+  aboutConsultation: aboutConsultationImg,
+  galleryRemedyPrep: galleryRemedyPrepImg,
+  galleryCounsellingSpace: galleryCounsellingSpaceImg,
+  galleryBotanicalHerbarium: galleryBotanicalHerbariumImg,
+  galleryClinicReception: galleryClinicReceptionImg,
+  clinicPosterMarathi: clinicPosterMarathiImg,
+  problemDigestive: problemDigestiveImg,
+  problemRespiratory: problemRespiratoryImg,
+  problemSkinHair: problemSkinHairImg,
+  problemWomensHealth: problemWomensHealthImg,
+  problemPediatric: problemPediatricImg,
+  problemBoneJoint: problemBoneJointImg,
 } as const;
 
 export type ServiceId =

@@ -401,7 +401,12 @@ export default function ContactAndFooter({
               <img
                 src={CLINIC_ASSETS.logoTransparent}
                 alt="Shree Homeo Care Logo"
-                referrerPolicy="no-referrer"
+                onError={(e) => {
+                  const img = e.currentTarget;
+                  if (img.dataset.fallbackApplied) return;
+                  img.dataset.fallbackApplied = 'true';
+                  img.src = CLINIC_ASSETS.logo;
+                }}
                 className="h-14 sm:h-16 w-auto object-contain"
               />
             </button>

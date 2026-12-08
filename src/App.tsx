@@ -21,6 +21,7 @@ import ProblemDetailPage from './pages/ProblemDetailPage';
 import AppointmentPage from './pages/AppointmentPage';
 import ServicesCatalogMenu from './components/ServicesCatalogMenu';
 import FloatingSideActions from './components/FloatingSideActions';
+import MobileSwipePager, { getMobileSwipeRouteIndex } from './components/MobileSwipePager';
 import {
   CORE_SERVICES,
   type AppointmentRecord,
@@ -66,6 +67,7 @@ function AppShell() {
   const [scrollProgress, setScrollProgress] = useState(0);
   const [gmpQuotaExceeded, setGmpQuotaExceeded] = useState(false);
   const [mobileServicesCatalogOpen, setMobileServicesCatalogOpen] = useState(false);
+  const [navDirection, setNavDirection] = useState<-1 | 0 | 1>(0);
 
   const [appointments, setAppointments] = useState<AppointmentRecord[]>(() =>
     readStoredList<AppointmentRecord>(STORAGE_APPOINTMENTS_KEY)
@@ -154,70 +156,113 @@ function AppShell() {
     setShowScrollTop(false);
   }, [location.pathname, location.search, prefersReducedMotion]);
 
+  const navigateWithDirection = useCallback(
+    (targetPath: string, explicitDirection?: -1 | 0 | 1) => {
+      if (typeof explicitDirection === 'number') {
+        setNavDirection(explicitDirection);
+      } else {
+        const currentIdx = getMobileSwipeRouteIndex(location.pathname);
+        const targetIdx = getMobileSwipeRouteIndex(targetPath);
+        if (currentIdx !== -1 && targetIdx !== -1 && currentIdx !== targetIdx) {
+          setNavDirection(targetIdx > currentIdx ? 1 : -1);
+        } else {
+          setNavDirection(0);
+        }
+      }
+      navigate(targetPath);
+    },
+    [location.pathname, navigate]
+  );
+
+  const handleMobileSwipeNavigate = useCallback(
+    (targetPath: string, direction: -1 | 1) => {
+      pendingSectionRef.current = null;
+      setMobileServicesCatalogOpen(false);
+      navigateWithDirection(targetPath, direction);
+    },
+    [navigateWithDirection]
+  );
+
+  const handleMobileSwipeBack = useCallback(() => {
+    pendingSectionRef.current = null;
+    setMobileServicesCatalogOpen(false);
+    setNavDirection(-1);
+    if (
+      location.pathname.startsWith('/services/') ||
+      location.pathname.startsWith('/problems/')
+    ) {
+      navigate('/services');
+    } else if (window.history.length > 1) {
+      navigate(-1);
+    } else {
+      navigate('/');
+    }
+  }, [location.pathname, navigate]);
+
   const navigateHome = useCallback(() => {
     pendingSectionRef.current = null;
     setMobileServicesCatalogOpen(false);
     if (location.pathname !== '/') {
-      navigate('/');
+      navigateWithDirection('/');
     } else {
       window.scrollTo({
         top: 0,
         behavior: prefersReducedMotion ? 'auto' : 'smooth',
       });
     }
-  }, [location.pathname, navigate, prefersReducedMotion]);
+  }, [location.pathname, navigateWithDirection, prefersReducedMotion]);
 
   const navigateAbout = useCallback(() => {
     pendingSectionRef.current = null;
     setMobileServicesCatalogOpen(false);
     if (location.pathname !== '/about') {
-      navigate('/about');
+      navigateWithDirection('/about');
     } else {
       window.scrollTo({
         top: 0,
         behavior: prefersReducedMotion ? 'auto' : 'smooth',
       });
     }
-  }, [location.pathname, navigate, prefersReducedMotion]);
+  }, [location.pathname, navigateWithDirection, prefersReducedMotion]);
 
   const navigateConsultant = useCallback(() => {
     pendingSectionRef.current = null;
     setMobileServicesCatalogOpen(false);
     if (location.pathname !== '/consultant' && location.pathname !== '/doctor') {
-      navigate('/consultant');
+      navigateWithDirection('/consultant');
     } else {
       window.scrollTo({
         top: 0,
         behavior: prefersReducedMotion ? 'auto' : 'smooth',
       });
     }
-  }, [location.pathname, navigate, prefersReducedMotion]);
+  }, [location.pathname, navigateWithDirection, prefersReducedMotion]);
 
   const navigateContact = useCallback(() => {
     pendingSectionRef.current = null;
     setMobileServicesCatalogOpen(false);
     if (location.pathname !== '/contact') {
-      navigate('/contact');
+      navigateWithDirection('/contact');
     } else {
       window.scrollTo({
         top: 0,
         behavior: prefersReducedMotion ? 'auto' : 'smooth',
       });
     }
-  }, [location.pathname, navigate, prefersReducedMotion]);
+  }, [location.pathname, navigateWithDirection, prefersReducedMotion]);
 
   const navigateServicesPage = useCallback(() => {
     pendingSectionRef.current = null;
     setMobileServicesCatalogOpen(false);
     if (location.pathname !== '/services') {
-      navigate('/services');
+      navigateWithDirection('/services');
     } else {
       window.scrollTo({
         top: 0,
         behavior: prefersReducedMotion ? 'auto' : 'smooth',
       });
     }
-  }, [location.pathname, navigate, prefersReducedMotion]);
+  }, [location.pathname, navigateWithDirection, prefersReducedMotion]);
 
   const navigateService = useCallback(
     (serviceId: ServiceId) => {
@@ -614,11 +659,12 @@ function AppShell() {
       />
 
       <main className="flex-1 w-full">
-        <motion.div
-          key={location.pathname}
-          initial={prefersReducedMotion ? false : { opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+        <MobileSwipePager
+          currentPath={location.pathname}
+          navDirection={navDirection}
+          disabled={mobileServicesCatalogOpen}
+          onSwipeNavigate={handleMobileSwipeNavigate}
+          onSwipeBack={handleMobileSwipeBack}
         >
           <Routes location={location}>
             <Route path="/" element={homeContent} />
@@ -632,7 +678,7 @@ function AppShell() {
             <Route path="/problems/:problemSlug" element={problemDetailContent} />
             <Route path="*" element={homeContent} />
           </Routes>
-        </motion.div>
+        </MobileSwipePager>
       </main>
 
       {/* Mobile Slide-Up Services & Conditions Catalog Sheet */}

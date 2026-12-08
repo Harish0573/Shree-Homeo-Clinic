@@ -85,7 +85,14 @@ export default function HeroSection({
                 <img
                   src={CLINIC_ASSETS.logoTransparent}
                   alt="Shree Homeo Care Logo"
-                  referrerPolicy="no-referrer"
+                  loading="eager"
+                  decoding="async"
+                  onError={(e) => {
+                    const img = e.currentTarget;
+                    if (img.dataset.fallbackApplied) return;
+                    img.dataset.fallbackApplied = 'true';
+                    img.src = CLINIC_ASSETS.logo;
+                  }}
                   className="h-11 sm:h-12 w-auto object-contain drop-shadow-[0_2px_8px_rgba(0,0,0,0.3)]"
                 />
               </div>

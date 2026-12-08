@@ -1,4 +1,5 @@
 import { Home, Leaf, Stethoscope, UserRound, MapPin } from 'lucide-react';
+import { motion, useReducedMotion } from 'motion/react';
 
 interface MobileBottomNavProps {
   currentPath: string;
@@ -19,6 +20,7 @@ export default function MobileBottomNav({
   onNavigateConsultant,
   onNavigateContact,
 }: MobileBottomNavProps) {
+  const prefersReducedMotion = useReducedMotion();
   const isHomeRoute = currentPath === '/';
   const isServicesActive =
     isServicesCatalogOpen ||
@@ -69,6 +71,10 @@ export default function MobileBottomNav({
     },
   ] as const;
 
+  const springTransition = prefersReducedMotion
+    ? { duration: 0.01 }
+    : { type: 'spring' as const, stiffness: 420, damping: 32, mass: 0.85 };
+
   return (
     <div className="md:hidden no-print fixed bottom-2.5 inset-x-3 z-[70] pointer-events-none pb-[env(safe-area-inset-bottom)]">
       <nav
@@ -85,31 +91,41 @@ export default function MobileBottomNav({
                 onClick={item.onClick}
                 aria-current={item.active ? 'page' : undefined}
                 aria-label={item.label}
-                className={`relative flex flex-col items-center justify-center min-h-[48px] min-w-[44px] w-full h-[48px] gap-0.5 rounded-full transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] active:scale-95 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#1587A8] ${
+                className={`relative flex flex-col items-center justify-center min-h-[48px] min-w-[44px] w-full h-[48px] gap-0.5 rounded-full transition-colors duration-200 active:scale-95 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#1587A8] ${
                   item.active
-                    ? 'text-[#D4261C] bg-[#FDF2F1]/90'
+                    ? 'text-[#D4261C]'
                     : 'text-[#0B3F52]/75 hover:text-[#0B3F52] hover:bg-[#F4FAFC]'
                 }`}
               >
+                {item.active && (
+                  <motion.span
+                    layoutId="mobile-bottom-nav-pill"
+                    transition={springTransition}
+                    aria-hidden="true"
+                    className="absolute inset-0 rounded-full bg-[#FDF2F1]/95 border border-[#D4261C]/12"
+                  />
+                )}
                 <Icon
-                  className={`w-[19px] h-[19px] shrink-0 transition-transform duration-200 ${
+                  className={`relative z-10 w-[19px] h-[19px] shrink-0 transition-transform duration-200 ${
                     item.active ? 'scale-105' : ''
                   }`}
                   strokeWidth={item.active ? 2.25 : 1.85}
                 />
                 <span
-                  className={`text-[10px] leading-none tracking-tight whitespace-nowrap ${
+                  className={`relative z-10 text-[10px] leading-none tracking-tight whitespace-nowrap ${
                     item.active ? 'font-semibold' : 'font-medium'
                   }`}
                 >
                   {item.label}
                 </span>
-                <span
-                  aria-hidden="true"
-                  className={`absolute bottom-1 left-1/2 -translate-x-1/2 w-4 h-[2px] rounded-full bg-[#D4261C] transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                    item.active ? 'scale-x-100' : 'scale-x-0'
-                  }`}
-                />
+                {item.active && (
+                  <motion.span
+                    layoutId="mobile-bottom-nav-bar"
+                    transition={springTransition}
+                    aria-hidden="true"
+                    className="absolute z-10 bottom-1 left-1/2 -translate-x-1/2 w-4 h-[2px] rounded-full bg-[#D4261C]"
+                  />
+                )}
               </button>
             );
           })}
