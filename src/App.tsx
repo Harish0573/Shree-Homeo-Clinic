@@ -68,6 +68,15 @@ function AppShell() {
   const [gmpQuotaExceeded, setGmpQuotaExceeded] = useState(false);
   const [mobileServicesCatalogOpen, setMobileServicesCatalogOpen] = useState(false);
   const [navDirection, setNavDirection] = useState<-1 | 0 | 1>(0);
+  const [swipeCommitPath, setSwipeCommitPath] = useState<string | null>(null);
+  const lastPrimaryPathRef = useRef<string>('/');
+
+  useEffect(() => {
+    if (getMobileSwipeRouteIndex(location.pathname) !== -1) {
+      lastPrimaryPathRef.current =
+        location.pathname === '/doctor' ? '/consultant' : location.pathname;
+    }
+  }, [location.pathname]);
 
   const [appointments, setAppointments] = useState<AppointmentRecord[]>(() =>
     readStoredList<AppointmentRecord>(STORAGE_APPOINTMENTS_KEY)
@@ -175,7 +184,7 @@ function AppShell() {
   );
 
   const handleMobileSwipeNavigate = useCallback(
-    (targetPath: string, direction: -1 | 1) => {
+    (targetPath: string, direction: -1 | 0 | 1) => {
       pendingSectionRef.current = null;
       setMobileServicesCatalogOpen(false);
       navigateWithDirection(targetPath, direction);
@@ -612,6 +621,19 @@ function AppShell() {
   const scrollRingCircumference = 2 * Math.PI * scrollRingRadius;
   const scrollRingOffset = scrollRingCircumference * (1 - scrollProgress);
 
+  const renderMobileSwipePage = (targetPath: string) => {
+    if (targetPath === '/about') return aboutContent;
+    if (targetPath === '/services') return servicesCatalogContent;
+    if (targetPath === '/consultant' || targetPath === '/doctor') return doctorContent;
+    if (targetPath === '/contact') return contactContent;
+    return homeContent;
+  };
+
+  const mobileBackFallbackPath =
+    location.pathname.startsWith('/services/') || location.pathname.startsWith('/problems/')
+      ? '/services'
+      : lastPrimaryPathRef.current || '/';
+
   return (
     <div className="min-h-screen w-full overflow-x-clip bg-white text-[#0B3F52] flex flex-col pb-[82px] md:pb-0">
       {/* Subtle Top Page Scroll Progress Hairline */}
@@ -663,6 +685,9 @@ function AppShell() {
           currentPath={location.pathname}
           navDirection={navDirection}
           disabled={mobileServicesCatalogOpen}
+          renderPageForPath={renderMobileSwipePage}
+          backFallbackPath={mobileBackFallbackPath}
+          onSwipeCommitStart={setSwipeCommitPath}
           onSwipeNavigate={handleMobileSwipeNavigate}
           onSwipeBack={handleMobileSwipeBack}
         >
@@ -697,7 +722,7 @@ function AppShell() {
 
       {/* Fixed Mobile Bottom Navigation Bar */}
       <MobileBottomNav
-        currentPath={location.pathname}
+        currentPath={swipeCommitPath ?? location.pathname}
         isServicesCatalogOpen={mobileServicesCatalogOpen}
         onNavigateHome={navigateHome}
         onNavigateAbout={navigateAbout}
